@@ -1,0 +1,8 @@
+{
+  "name": "Urban Company Consumer Reviews Discovery Agent",
+  "description": "AI-powered consumer research and retention analytics engine analyzing public reviews across service categories and cities to discover booking triggers, churn drivers, and 90-day repeat opportunities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
