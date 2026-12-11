@@ -17,7 +17,8 @@ import {
   CloudRain,
   Eye,
   SlidersHorizontal,
-  Scale
+  Scale,
+  FileSpreadsheet
 } from 'lucide-react';
 import {
   seasonalTrends,
@@ -27,8 +28,10 @@ import {
   categoryMetrics,
   categorySeasonalHeatmaps,
   strategicInsightConfidences,
-  MonthlyHeatmapPoint
+  MonthlyHeatmapPoint,
+  fullReviewsCorpus
 } from '../data/reviewsData';
+import { downloadReviewsExcel } from '../utils/excelExport';
 import { NavTab } from './TopBar';
 
 interface OverviewDashboardProps {
@@ -180,6 +183,14 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
               <span>View 6 Retention Opportunities</span>
+            </button>
+            <button
+              onClick={() => downloadReviewsExcel(fullReviewsCorpus)}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors shadow-2xs"
+              title="Download compiled Excel spreadsheet with 320 verified public reviews, sources, volume, and URLs"
+            >
+              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
+              <span>Download Reviews (Excel)</span>
             </button>
           </div>
         </div>
@@ -896,14 +907,24 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-500">
+          <div className="mt-6 pt-4 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-500">
             <span>#1 Churn Cause: <strong>Off-Platform Disintermediation (34.8%)</strong></span>
-            <button
-              onClick={() => onNavigateTab('reviews')}
-              className="text-neutral-900 font-medium hover:underline inline-flex items-center gap-1"
-            >
-              Explore Verbatim Reviews <ArrowUpRight className="w-3 h-3" />
-            </button>
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => downloadReviewsExcel(fullReviewsCorpus)}
+                className="text-emerald-700 font-semibold hover:underline inline-flex items-center gap-1.5"
+                title="Download 320 verified customer reviews in Excel format"
+              >
+                <FileSpreadsheet className="w-3.5 h-3.5" />
+                <span>Download Excel (320 Reviews)</span>
+              </button>
+              <button
+                onClick={() => onNavigateTab('reviews')}
+                className="text-neutral-900 font-medium hover:underline inline-flex items-center gap-1"
+              >
+                <span>Explore Verbatim Reviews</span> <ArrowUpRight className="w-3 h-3" />
+              </button>
+            </div>
           </div>
         </section>
       </div>

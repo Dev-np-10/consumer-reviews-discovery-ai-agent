@@ -9,6 +9,8 @@ import { AiDiscoveryAgent } from './components/AiDiscoveryAgent';
 import { ProductOpportunities } from './components/ProductOpportunities';
 import { ExecutivePdfReport } from './components/ExecutivePdfReport';
 import { UserSegments } from './components/UserSegments';
+import { downloadReviewsExcel } from './utils/excelExport';
+import { fullReviewsCorpus } from './data/fullReviewsCorpus';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
@@ -32,6 +34,13 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleDownloadExcel = () => {
+    downloadReviewsExcel(fullReviewsCorpus, {
+      filename: 'Urban_Company_Verified_Consumer_Reviews_Corpus_300Plus.xlsx',
+      sheetTitle: 'Verified Consumer Reviews (320)',
+    });
+  };
+
   return (
     <div className="min-h-screen bg-neutral-100/70 text-neutral-900 flex flex-col font-sans">
       {/* Top Bar adhering to Top Bar Contract */}
@@ -45,6 +54,7 @@ export default function App() {
           setActiveTab('executive-report');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
+        onDownloadExcel={handleDownloadExcel}
         selectedCity={selectedCity}
         onCityChange={setSelectedCity}
         selectedCategory={selectedCategory}

@@ -9,8 +9,10 @@ import {
   Calendar,
   AlertTriangle,
   Quote,
-  ShieldCheck
+  ShieldCheck,
+  FileSpreadsheet
 } from 'lucide-react';
+import { downloadReviewsExcel } from '../utils/excelExport';
 import {
   categoryMetrics,
   cityMetrics,
@@ -61,6 +63,19 @@ export const ExecutivePdfReport: React.FC<ExecutivePdfReportProps> = ({
             className="px-3.5 py-2 text-xs font-medium text-neutral-700 bg-neutral-100 hover:bg-neutral-200 rounded-lg transition-colors cursor-pointer"
           >
             Back to Dashboard
+          </button>
+          <button
+            onClick={() =>
+              downloadReviewsExcel(authenticCustomerReviews, {
+                filename: `Urban_Company_Verified_Reviews_Executive_Corpus_${authenticCustomerReviews.length}.xlsx`,
+                sheetTitle: `Verified Reviews (${authenticCustomerReviews.length})`,
+              })
+            }
+            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-lg transition-colors whitespace-nowrap shadow-xs cursor-pointer"
+            title="Download full 320+ verified review compilation as an Excel spreadsheet (.xlsx)"
+          >
+            <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
+            <span>Export Reviews (Excel)</span>
           </button>
           <button
             onClick={handlePrint}

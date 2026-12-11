@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, Sparkles, Filter } from 'lucide-react';
+import { Download, Sparkles, Filter, FileSpreadsheet } from 'lucide-react';
 
 export type NavTab = 
   | 'overview'
@@ -16,6 +16,7 @@ interface TopBarProps {
   activeTab: NavTab;
   onTabChange: (tab: NavTab) => void;
   onExportReport: () => void;
+  onDownloadExcel: () => void;
   selectedCity: string;
   onCityChange: (city: string) => void;
   selectedCategory: string;
@@ -26,6 +27,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   activeTab,
   onTabChange,
   onExportReport,
+  onDownloadExcel,
   selectedCity,
   onCityChange,
   selectedCategory,
@@ -135,13 +137,22 @@ export const TopBar: React.FC<TopBarProps> = ({
         </nav>
 
         {/* Zone 3: Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            onClick={onDownloadExcel}
+            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/90 rounded-lg transition-colors whitespace-nowrap shadow-xs cursor-pointer"
+            title="Download full 320+ verified consumer reviews with sources, volumes and URLs as an Excel sheet (.xlsx)"
+          >
+            <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
+            <span>Download Excel</span>
+          </button>
+
           <button
             onClick={onExportReport}
             className="flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-neutral-900 rounded-lg hover:bg-neutral-800 transition-colors whitespace-nowrap shadow-xs cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>Download PDF Report</span>
+            <span>PDF Report</span>
           </button>
         </div>
       </div>
