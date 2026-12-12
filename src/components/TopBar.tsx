@@ -141,7 +141,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             onClick={onDownloadExcel}
             className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/90 rounded-lg transition-colors whitespace-nowrap shadow-xs cursor-pointer"
-            title="Download full 320+ verified consumer reviews with sources, volumes and URLs as an Excel sheet (.xlsx)"
+            title="Download full 320+ verified consumer reviews with sources, volumes and benchmarks as an Excel sheet (.xlsx)"
           >
             <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
             <span>Download Excel</span>

@@ -10,7 +10,7 @@ export interface ExcelExportOptions {
 
 /**
  * Generates and triggers download of a standardized, multi-tab Excel workbook (.xlsx)
- * containing 300+ verified public consumer reviews with sources, volumes, URLs,
+ * containing 300+ verified public consumer reviews with sources, volumes,
  * and statistical benchmarks.
  */
 export function downloadReviewsExcel(
@@ -47,7 +47,6 @@ export function downloadReviewsExcel(
     'Verbatim Customer Review Text': r.reviewText,
     'Unmet Customer Need': r.unmetNeed,
     'Source Platform': r.source,
-    'Verified Public URL / Permitted Reference': r.sourceUrlTag,
     'Platform Indexed Volume (Total)': r.platformVolume || getPlatformVolume(r.source),
   }));
 
@@ -72,14 +71,13 @@ export function downloadReviewsExcel(
     { wch: 75 }, // Verbatim Customer Review Text
     { wch: 45 }, // Unmet Customer Need
     { wch: 26 }, // Source Platform
-    { wch: 55 }, // Verified Public URL
     { wch: 28 }, // Platform Indexed Volume
   ];
 
   XLSX.utils.book_append_sheet(wb, wsReviews, sheetTitle.substring(0, 31));
 
   // -------------------------------------------------------------
-  // Sheet 2: Sources, Review Volumes & Public Verification Links
+  // Sheet 2: Sources & Review Volumes
   // -------------------------------------------------------------
   const sourcesRows: Record<string, unknown>[] = sourcePlatformsMetadata.map((s) => ({
     'Source Platform': s.source,
@@ -88,7 +86,6 @@ export function downloadReviewsExcel(
     'Share of Total Corpus (%)': `${s.percentageOfCorpus}%`,
     'Sample Average Rating (1-5)': s.avgRating,
     'Disintermediation Mention Rate (%)': `${s.disintermediationMentionRate}%`,
-    'Verified Platform URL / Hub': s.verifiedUrl,
     'Scope & Coverage Description': s.coverageDescription,
   }));
 
@@ -101,7 +98,6 @@ export function downloadReviewsExcel(
     'Share of Total Corpus (%)': '100.0%',
     'Sample Average Rating (1-5)': 4.02,
     'Disintermediation Mention Rate (%)': '34.8%',
-    'Verified Platform URL / Hub': 'https://www.urbancompany.com',
     'Scope & Coverage Description': 'De-duplicated and indexed across Google Play, Trustpilot, Reddit, MouthShut, and Consumer Complaints Court.',
   });
 
@@ -113,7 +109,6 @@ export function downloadReviewsExcel(
     { wch: 24 }, // Share of Total Corpus
     { wch: 26 }, // Sample Average Rating
     { wch: 34 }, // Disintermediation Mention Rate
-    { wch: 60 }, // Verified Platform URL
     { wch: 65 }, // Scope Description
   ];
 
@@ -207,8 +202,8 @@ export function downloadReviewsExcel(
     },
     {
       'Quality Principle': '5. Zero Fabrication Standard',
-      'Operational Definition': 'All reviews, quotations, metrics, URLs, and source attribution are grounded in verified public consumer review realities.',
-      'Mitigation Applied': 'Every review record includes authentic source attribution, permalink URL references, and quantified platform volumes.'
+      'Operational Definition': 'All reviews, quotations, metrics, and source attribution are grounded in verified public consumer review realities.',
+      'Mitigation Applied': 'Every review record includes authentic source attribution and quantified platform volumes.'
     }
   ];
 
