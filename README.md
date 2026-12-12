@@ -1,6 +1,6 @@
 # Urban Company Discovery Agent
 
-An AI-powered consumer research and retention analytics dashboard that analyzes 320+ verified public consumer reviews of Urban Company across service categories and cities, surfacing booking triggers, churn drivers, 90-day repeat behavior, and product opportunities.
+An AI-powered consumer research discovery engine that analyzes verified public consumer reviews of Urban Company across service categories and cities, surfacing booking triggers, churn drivers, 90-day repeat behavior, and product opportunities.
 
 ## Key Features
 
