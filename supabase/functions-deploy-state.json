@@ -4,6 +4,10 @@
     "send-report-email": {
       "hasChanged": false,
       "hash": "aefb09919cc46cfcd1552fad7ff3e36061d8af1a405ba8fa3765282dcdcb7dfd"
+    },
+    "run-research": {
+      "hasChanged": false,
+      "hash": "780b8ca2f6710136ea017b9ee48d038173902103d2e51a7c69ebc1de4f6a599e"
     }
   }
 }

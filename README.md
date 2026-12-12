@@ -31,7 +31,14 @@ Ranked product opportunities derived from the review evidence, each tied to the 
 ### 9. Executive Report
 A print-ready executive summary view with three ways to share it: print/PDF via the browser's print dialog, the multi-tab Excel download, and **Email Report** — enter a recipient's address and the dossier summary (headline benchmarks, category scorecard, metro friction highlights, and product opportunities) is delivered as a formatted email.
 
-### 10. Excel Export
+### 10. Research Scheduler
+Automated daily research runs with a full execution log:
+
+- **Daily schedule** — research runs automatically every day at 10:00 UTC.
+- **Manual trigger** — the "Run Research Now" button starts a run immediately.
+- **Run log** — every run (scheduled or manual) is logged with its trigger type, status (completed / failed / running), start time, duration, review volume processed, new reviews discovered, and total signals analyzed.
+
+### 11. Excel Export
 One-click download of the full verified review corpus as a multi-tab Excel workbook (.xlsx) containing:
 
 - **Verified Reviews** — every review with ID, date, city, category, rating, sentiment, cohort, booking trigger, expectations vs. reality, repeat behavior, unmet needs, and source platform

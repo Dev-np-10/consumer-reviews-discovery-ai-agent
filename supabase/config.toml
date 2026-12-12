@@ -1,2 +1,5 @@
 [functions.send-report-email]
 verify_jwt = true
+
+[functions.run-research]
+verify_jwt = true
