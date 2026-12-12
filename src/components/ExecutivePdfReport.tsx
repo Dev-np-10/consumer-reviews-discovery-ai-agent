@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Printer,
   Download,
@@ -10,8 +10,10 @@ import {
   AlertTriangle,
   Quote,
   ShieldCheck,
-  FileSpreadsheet
+  FileSpreadsheet,
+  Mail
 } from 'lucide-react';
+import { EmailReportDialog } from './EmailReportDialog';
 import { downloadReviewsExcel } from '../utils/excelExport';
 import {
   categoryMetrics,
@@ -38,6 +40,8 @@ export const ExecutivePdfReport: React.FC<ExecutivePdfReportProps> = ({
   const handlePrint = () => {
     window.print();
   };
+
+  const [emailDialogOpen, setEmailDialogOpen] = useState(false);
 
   return (
     <div className="space-y-6">
@@ -78,6 +82,14 @@ export const ExecutivePdfReport: React.FC<ExecutivePdfReportProps> = ({
             <span>Export Reviews (Excel)</span>
           </button>
           <button
+            onClick={() => setEmailDialogOpen(true)}
+            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors whitespace-nowrap shadow-xs cursor-pointer"
+            title="Email a summary of the executive report (headline benchmarks, category scorecard and product opportunities) to any recipient"
+          >
+            <Mail className="w-3.5 h-3.5 text-blue-700" />
+            <span>Email Report</span>
+          </button>
+          <button
             onClick={handlePrint}
             className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-neutral-900 hover:bg-neutral-800 rounded-lg transition-colors shadow-xs cursor-pointer"
           >
@@ -86,6 +98,8 @@ export const ExecutivePdfReport: React.FC<ExecutivePdfReportProps> = ({
           </button>
         </div>
       </div>
+
+      <EmailReportDialog open={emailDialogOpen} onClose={() => setEmailDialogOpen(false)} />
 
       {/* The Printable Dossier Container */}
       <div className="bg-white border border-neutral-300 rounded-xl p-8 sm:p-12 shadow-sm max-w-5xl mx-auto text-neutral-900 space-y-10 print:border-none print:shadow-none print:p-0">

@@ -1,0 +1,9 @@
+{
+  "projectId": "73624101",
+  "functions": {
+    "send-report-email": {
+      "hasChanged": false,
+      "hash": "aefb09919cc46cfcd1552fad7ff3e36061d8af1a405ba8fa3765282dcdcb7dfd"
+    }
+  }
+}

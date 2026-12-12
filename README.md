@@ -29,7 +29,7 @@ A conversational discovery agent that answers research questions about the corpu
 Ranked product opportunities derived from the review evidence, each tied to the churn driver it addresses.
 
 ### 9. Executive Report
-A print-ready executive summary view designed for PDF export via the browser's print dialog.
+A print-ready executive summary view with three ways to share it: print/PDF via the browser's print dialog, the multi-tab Excel download, and **Email Report** — enter a recipient's address and the dossier summary (headline benchmarks, category scorecard, metro friction highlights, and product opportunities) is delivered as a formatted email.
 
 ### 10. Excel Export
 One-click download of the full verified review corpus as a multi-tab Excel workbook (.xlsx) containing:
@@ -69,15 +69,15 @@ One-click download of the full verified review corpus as a multi-tab Excel workb
 
 ```
 ┌──────────────────┐    ┌──────────────────┐    ┌──────────────────┐
-│  Top bar filters │    │  Download Excel  │    │  Full Report →   │
-│  Scope city +    │───▶│  Multi-tab .xlsx │    │  Print to PDF    │
+│  Top bar filters │    │  Download Excel  │    │  Email Report /  │
+│  Scope city +    │───▶│  Multi-tab .xlsx │───▶│  Print to PDF    │
 │  category        │    │  corpus export   │    │  executive deck  │
 └──────────────────┘    └──────────────────┘    └──────────────────┘
 ```
 
 1. Apply global **city and category filters** in the top bar to scope the analysis.
 2. Click **Download Excel** to export the full corpus workbook.
-3. Open **Full Report** and use the browser's print-to-PDF to produce the executive deck.
+3. Share it either way: click **Email Report** to send a summary dossier to a recipient's inbox, or open **Full Report** and use the browser's print-to-PDF to produce the executive deck.
 
 ### Workflow 3: Validate a hypothesis with the AI analyst
 
@@ -106,3 +106,4 @@ The corpus is compiled from public review platforms (Google Play, Trustpilot, Re
 - **Recharts** for data visualization
 - **SheetJS (xlsx)** for Excel export
 - **Google Gemini API** (server-side) powering the AI Analyst
+- **Supabase** (Postgres + Edge Functions) with **Resend** for email report delivery
