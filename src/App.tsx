@@ -8,6 +8,7 @@ import { ReviewsExplorer } from './components/ReviewsExplorer';
 import { AiDiscoveryAgent } from './components/AiDiscoveryAgent';
 import { ProductOpportunities } from './components/ProductOpportunities';
 import { ResearchScheduler } from './components/ResearchScheduler';
+import { AboutSection } from './components/AboutSection';
 import { ExecutivePdfReport } from './components/ExecutivePdfReport';
 import { UserSegments } from './components/UserSegments';
 import { downloadReviewsExcel } from './utils/excelExport';
@@ -134,6 +135,8 @@ export default function App() {
         )}
 
         {activeTab === 'scheduler' && <ResearchScheduler />}
+
+        {activeTab === 'about' && <AboutSection />}
 
         {activeTab === 'executive-report' && (
           <ExecutivePdfReport onBackToDashboard={() => setActiveTab('overview')} />

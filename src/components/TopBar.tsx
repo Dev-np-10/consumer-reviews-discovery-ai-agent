@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, Sparkles, Filter, FileSpreadsheet, CalendarClock } from 'lucide-react';
+import { Download, Sparkles, Filter, FileSpreadsheet, CalendarClock, Info } from 'lucide-react';
 
 export type NavTab = 
   | 'overview'
@@ -11,6 +11,7 @@ export type NavTab =
   | 'ai-agent'
   | 'opportunities'
   | 'scheduler'
+  | 'about'
   | 'executive-report';
 
 interface TopBarProps {
@@ -146,6 +147,17 @@ export const TopBar: React.FC<TopBarProps> = ({
             <CalendarClock className="w-3.5 h-3.5" />
             Scheduler
           </button>
+          <button
+            onClick={() => onTabChange('about')}
+            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap flex items-center gap-1.5 ${
+              activeTab === 'about'
+                ? 'bg-white text-neutral-900 shadow-xs font-semibold'
+                : 'text-neutral-600 hover:text-neutral-900'
+            }`}
+          >
+            <Info className="w-3.5 h-3.5" />
+            About
+          </button>
         </nav>
 
         {/* Zone 3: Primary Action */}
@@ -184,6 +196,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               ['ai-agent', 'AI Analyst'],
               ['opportunities', 'Roadmap'],
               ['scheduler', 'Scheduler'],
+              ['about', 'About'],
               ['executive-report', 'Full Report'],
             ] as [NavTab, string][]
           ).map(([key, label]) => (
